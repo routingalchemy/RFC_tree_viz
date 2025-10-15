@@ -1,0 +1,30 @@
+digraph RFC_tree {
+rankdir=BT;
+"RFC0791" [label="RFC0791\nInternet Protocol", style=filled, fillcolor=white];
+"RFC1349" [label="RFC1349\nType of Service in the Internet Protocol Suite", style=filled, fillcolor=white];
+"RFC0791" -> "RFC1349" [color=blue, label="Updated-by"];
+"RFC2474" [label="RFC2474\nDefinition of the Differentiated Services Field (DS Field) in the IPv4 and IPv6 Headers", style=filled, fillcolor=white];
+"RFC1349" -> "RFC2474" [color=red, style=dashed, label="Obsoleted-by"];
+"RFC3168" [label="RFC3168\nThe Addition of Explicit Congestion Notification (ECN) to IP", style=filled, fillcolor=white];
+"RFC2474" -> "RFC3168" [color=blue, label="Updated-by"];
+"RFC4301" [label="RFC4301\nSecurity Architecture for the Internet Protocol", style=filled, fillcolor=white];
+"RFC3168" -> "RFC4301" [color=blue, label="Updated-by"];
+"RFC6040" [label="RFC6040\nTunnelling of Explicit Congestion Notification", style=filled, fillcolor=white];
+"RFC4301" -> "RFC6040" [color=blue, label="Updated-by"];
+"RFC9601" [label="RFC9601\nPropagating Explicit Congestion Notification across IP Tunnel Headers Separated by a Shim", style=filled, fillcolor=white];
+"RFC6040" -> "RFC9601" [color=blue, label="Updated-by"];
+"RFC7619" [label="RFC7619\nThe NULL Authentication Method in the Internet Key Exchange Protocol Version 2 (IKEv2)", style=filled, fillcolor=white];
+"RFC4301" -> "RFC7619" [color=blue, label="Updated-by"];
+"RFC6040" [label="RFC6040\nTunnelling of Explicit Congestion Notification", style=filled, fillcolor=white];
+"RFC3168" -> "RFC6040" [color=blue, label="Updated-by"];
+"RFC8311" [label="RFC8311\nRelaxing Restrictions on Explicit Congestion Notification (ECN) Experimentation", style=filled, fillcolor=white];
+"RFC3168" -> "RFC8311" [color=blue, label="Updated-by"];
+"RFC3260" [label="RFC3260\nNew Terminology and Clarifications for Diffserv", style=filled, fillcolor=white];
+"RFC2474" -> "RFC3260" [color=blue, label="Updated-by"];
+"RFC8436" [label="RFC8436\nUpdate to IANA Registration Procedures for Pool 3 Values in the Differentiated Services Field Codepoints (DSCP) Registry", style=filled, fillcolor=white];
+"RFC2474" -> "RFC8436" [color=blue, label="Updated-by"];
+"RFC2474" [label="RFC2474\nDefinition of the Differentiated Services Field (DS Field) in the IPv4 and IPv6 Headers", style=filled, fillcolor=white];
+"RFC0791" -> "RFC2474" [color=blue, label="Updated-by"];
+"RFC6864" [label="RFC6864\nUpdated Specification of the IPv4 ID Field", style=filled, fillcolor=white];
+"RFC0791" -> "RFC6864" [color=blue, label="Updated-by"];
+}
