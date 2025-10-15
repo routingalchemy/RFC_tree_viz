@@ -17,6 +17,7 @@ The `rfc_tree.py` script is a data visualiser for relationships between RFCs (Re
 2. Activate the environment `source rfc_tree/bin/activate` (optional)
 3. Install Python dependencies from `pip install -r requirements.txt`
 4. Install Graphviz binaries (Linux) Eg.: `apt-get install graphviz`
+5. Download latest rfc-index.xml file from [IETF](https://www.rfc-editor.org/rfc-index.xml)
 
 ## Usage
 
@@ -50,7 +51,7 @@ RFC: RFC8436
 RFC: RFC6864
 ```
 
-- DOT file: RFC0791_rfc_tree.dot
+- DOT file: [RFC0791_rfc_tree.dot](RFC0791_rfc_tree.dot)
 ```
 digraph RFC_tree {
 rankdir=BT;
@@ -67,7 +68,7 @@ rankdir=BT;
 
 ```
 
-- PNG diagram: RFC0791_rfc_tree.png
+- PNG diagram: [RFC0791_rfc_tree.png](RFC0791_rfc_tree.png)
 
 <img src="RFC0791_rfc_tree.png" width="1109" height="230">
 
