@@ -77,7 +77,7 @@ rankdir=BT;
 
 
 ## License
-GPL
+GPL-3.0
 
 ## Author
 Richard Buknicz
