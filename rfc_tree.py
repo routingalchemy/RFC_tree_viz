@@ -6,7 +6,7 @@ import xmltodict
 __author__ = "Richard Buknicz"
 __copyright__ = "Copyright 2025, Routingalchemy RFC Tree Project"
 __license__ = "GPL"
-__version__ = "0.1"
+__version__ = "0.2"
 __maintainer__ = "Richard Buknicz"
 __status__ = "Development"
 
@@ -21,23 +21,24 @@ class rfc_tree:
         self.id_indexer()
 
     def index_open(self, xml_file):
+        """XML file opener"""
         try:
             with open(xml_file, "r", encoding="utf-8") as file:
                 self.rfc_dict = (xmltodict.parse(file.read()))["rfc-index"]["rfc-entry"]
         except FileNotFoundError:
             sys.exit(f"File not found {xml_file}")
         except xmltodict.expat.ExpatError as e:
-            sys.exit(f"XML parsong error: {e}")
+            sys.exit(f"XML parsing error: {e}")
         except Exception as e:
             sys.exit(f"Unexpected error: {e}")
 
-    def id_indexer(
-        self,
-    ):  # creates an index on the RFC number and the position in the list to avoid reaching
+    def id_indexer(self): # thinking about its usefulness
+        """creates an index on the RFC number and the position in the list to minimise search"""
         for id_index, rfc_entry in enumerate(self.rfc_dict):
             self.rfc_index.update({rfc_entry["doc-id"]: id_index})
 
     def collect_rfc_data(self, rfc_no):
+        """collect necesary rfc data"""
         try:
             rfc_i_id = self.rfc_index[rfc_no]
         except KeyError:
@@ -72,18 +73,18 @@ class rfc_tree:
         print(
             f"RFC: {rfc_no}{', Updated-by: ' if upd_by != '' else ''}{upd_by}{', Obsoleted-by: ' if obs_by != '' else ''}{obs_by}"
         )
-        if isinstance(upd_by, list) and upd_by:
-            for upd_rfc in upd_by:
-                self.rfc_update_append(visited, changes, upd_rfc, "upd-by")
-        elif upd_by:
-            self.rfc_update_append(visited, changes, upd_by, "upd-by")
-        # If no updated-by, check obsoleted-by recursively
-        elif obs_by:
-            if isinstance(obs_by, list):
+        if isinstance(obs_by, list):
                 for obs_rfc in obs_by:
                     self.rfc_update_append(visited, changes, obs_rfc, "obs-by")
-            else:
-                self.rfc_update_append(visited, changes, obs_by, "obs-by")
+        elif obs_by:
+            self.rfc_update_append(visited, changes, obs_by, "obs-by")
+        # If no obsoleted-by, check updated-by 
+        elif upd_by:
+            if isinstance(upd_by, list) and upd_by:
+                for upd_rfc in upd_by:
+                    self.rfc_update_append(visited, changes, upd_rfc, "upd-by")
+            else :
+                self.rfc_update_append(visited, changes, upd_by, "upd-by")
         return changes
 
     def rfc_update_append(self, visited, changes, chg_attrib, chg_type):
@@ -186,7 +187,7 @@ def main():
                 graph = graphviz.Source(dot_output)
                 graph.format = "png"
                 graph.render(filename=f"{rfc_no}_rfc_tree", cleanup=True)
-                print(f"Diagram generated: {rfc_no}_rfc_tree.png")
+                print(f"{rfc_no}_rfc_tree.png diagram generated: ")
             except ImportError:
                 sys.exit(
                     "graphviz package not installed. Install with: pip install graphviz"
